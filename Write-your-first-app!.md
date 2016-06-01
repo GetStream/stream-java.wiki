@@ -1,0 +1,77 @@
+Once you have properly configured your maven or gradle project it's time to get your feet wet writing the typical HelloWorld application:
+
+## Requirements
+
+
+
+## HelloWorld!
+
+First of all, let's write some code
+
+```
+public class HelloWorld {
+
+    public static void main(String[] args) throws IOException, StreamClientException {
+
+        /**
+         * Create client using api key and secret key.
+         */
+        StreamClient streamClient = new StreamClientImpl(new ClientConfiguration(), "API_KEY",
+                "API_SECRET");
+
+        /**
+         * Get the feed's reference
+         */
+        Feed feed = streamClient.newFeed("user", "2");
+
+        /**
+         * Create a new activity
+         */
+        SimpleActivity helloWorld = new SimpleActivity();
+        helloWorld.setActor("Me");
+        helloWorld.setObject("Message");
+        helloWorld.setTarget("");
+        helloWorld.setTo(Arrays.asList("user:1"));
+        helloWorld.setVerb("verb");
+
+        /**
+         * Create a service to add (or get) into a flat feed
+         */
+        FlatActivityServiceImpl<SimpleActivity> flatActivityService = 
+feed.newFlatActivityService(SimpleActivity.class);
+        flatActivityService.addActivity(helloWorld);
+
+        /**
+         * Shutdown the client.
+         */
+        streamClient.shutdown();
+    }
+}
+```
+
+Ok, let's go through the code to understand what we have just done:
+
+```
+        StreamClient streamClient = new StreamClientImpl(new ClientConfiguration(), "API_KEY",
+                "API_SECRET");
+```
+
+In order to interact with the Stream.io you need to initialize the [StreamClient](https://getstream.github.io/stream-java/io/getstream/client/StreamClient.html) it will set up the HTTP client you have chosen before and will propagate the credential to the underlaying objects.
+
+In the above example we used the default configuration (i.e `new ClientConfiguration()`) but you can modify connection and socket related setting to meet your needs. For detailed instruction please looks at this section.
+
+Furthermore, you can easily change the regione by providing the [StreamRegion](https://getstream.github.io/stream-java/io/getstream/client/config/StreamRegion.html) name as first argument to the constructor, as shown below:
+
+```  
+new ClientConfiguration(StreamRegion.EU_WEST)
+```
+
+In the second step of our code we create a reference to the feed called `user:2`, the first argument `user` identifies the type of the feed as configured on Stream's dashboard, the second argument is the instance of the feed. In short term we have just asked to create a reference to feed of type `user` called `user:2`. Here is the code:
+
+```
+Feed feed = streamClient.newFeed("user", "2");
+```
+
+As side node, the above call does not trigger any server-side event.
+
+Basically a feed is a collection of activities, Stream supports 3 different type of feed: 
