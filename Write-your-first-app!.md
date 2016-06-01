@@ -52,6 +52,8 @@ feed.newFlatActivityService(SimpleActivity.class);
 
 Ok, let's go through the code to understand what we have just done:
 
+### Step 1
+
 ```
 StreamClient streamClient = new StreamClientImpl(new ClientConfiguration(), 
                 "API_KEY", "API_SECRET");
@@ -59,15 +61,19 @@ StreamClient streamClient = new StreamClientImpl(new ClientConfiguration(),
 
 In order to interact with the Stream.io you need to initialize the [StreamClient](https://getstream.github.io/stream-java/io/getstream/client/StreamClient.html) it will set up the HTTP client you have chosen before and will propagate the credential to the underlaying objects.
 
-In the above example we used the default configuration (i.e `new ClientConfiguration()`) but you can modify connection and socket related setting to meet your needs. For detailed instruction please looks at this section.
+In the above example we used the default configuration (i.e `new ClientConfiguration()`) but you can modify connection and socket related settings to meet your needs. For detailed instruction please looks at this section.
 
-Furthermore, you can easily change the regione by providing the [StreamRegion](https://getstream.github.io/stream-java/io/getstream/client/config/StreamRegion.html) name as first argument to the constructor, as shown below:
+Furthermore, you can easily change the region by providing the [StreamRegion](https://getstream.github.io/stream-java/io/getstream/client/config/StreamRegion.html) name as first argument to the constructor, as shown below:
 
 ```  
 new ClientConfiguration(StreamRegion.EU_WEST)
 ```
 
-In the second step of our code we create a reference to the feed called `user:2`, the first argument `user` identifies the type of the feed as configured on Stream's dashboard, the second argument is the instance of the feed. In short term we have just asked to create a reference to feed of type `user` called `user:2`. Here is the code:
+### Step 2
+
+![dashboard](https://cloud.githubusercontent.com/assets/1384900/15708183/66a951dc-27fd-11e6-8d0f-7deb387670a6.png)
+
+In the second step of our code we create a reference to the feed called `user:2`, the first argument `user` identifies the type of the feed as configured on Stream's dashboard (look at the above screenshot), the second argument is the instance of the feed. In short term we have just asked to create a reference to feed of type `user` called `user:2`. Here is the code:
 
 ```
 Feed feed = streamClient.newFeed("user", "2");
