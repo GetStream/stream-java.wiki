@@ -81,4 +81,29 @@ Feed feed = streamClient.newFeed("user", "2");
 
 As side node, the above call does not trigger any server-side event.
 
-Basically a feed is a collection of activities, Stream supports 3 different type of feed: 
+Stream supports three different types of feed: 
+* flat
+* aggregated
+* notification
+
+It's beyond the scope of this tutorial to explain what they are but you can read [about it](https://getstream.io/docs/#creating-feeds) on the Stream's docs.
+
+### Step 3
+
+Basically a feed is a collection of activities then, to go ahead, we need to create a new activity first and then push it into the feed.
+
+Let's create the activity:
+
+```
+SimpleActivity helloWorld = new SimpleActivity();
+helloWorld.setActor("Me");
+helloWorld.setObject("Message");
+helloWorld.setTarget("");
+helloWorld.setTo(Arrays.asList("user:1"));
+helloWorld.setVerb("verb");
+```
+
+So what's a `SimpleActivity`?
+
+
+Activities on Stream have few mandatory fields which are included into the [BaseActivity](https://getstream.github.io/stream-java/io/getstream/client/model/activities/BaseActivity.html), because of that every custom activity must inherit from the BaseActivity class.
