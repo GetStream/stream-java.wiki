@@ -11,13 +11,14 @@ First of all, let's write some code
 ```
 public class HelloWorld {
 
-    public static void main(String[] args) throws IOException, StreamClientException {
+    public static void main(String[] args) throws IOException, 
+            StreamClientException {
 
         /**
          * Create client using api key and secret key.
          */
-        StreamClient streamClient = new StreamClientImpl(new ClientConfiguration(), "API_KEY",
-                "API_SECRET");
+        StreamClient streamClient = new StreamClientImpl(new ClientConfiguration(), 
+                        "API_KEY", "API_SECRET");
 
         /**
          * Get the feed's reference
@@ -52,8 +53,8 @@ feed.newFlatActivityService(SimpleActivity.class);
 Ok, let's go through the code to understand what we have just done:
 
 ```
-        StreamClient streamClient = new StreamClientImpl(new ClientConfiguration(), "API_KEY",
-                "API_SECRET");
+StreamClient streamClient = new StreamClientImpl(new ClientConfiguration(), 
+                "API_KEY", "API_SECRET");
 ```
 
 In order to interact with the Stream.io you need to initialize the [StreamClient](https://getstream.github.io/stream-java/io/getstream/client/StreamClient.html) it will set up the HTTP client you have chosen before and will propagate the credential to the underlaying objects.
