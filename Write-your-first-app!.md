@@ -108,7 +108,7 @@ So what's a `SimpleActivity`?
 
 Activities on Stream have few mandatory fields which are included into the [BaseActivity](https://getstream.github.io/stream-java/io/getstream/client/model/activities/BaseActivity.html), because of that, every custom activity must inherit from the BaseActivity class. [SimpleActivity](https://getstream.github.io/stream-java/io/getstream/client/model/activities/SimpleActivity.html) is just an implementation of BaseActivity, it doesn't add any extra attributes to its superclasses.
 
-What if I want to add some extra fields to my activity? Of course you can do it, this topic is discussed in more detail in the "Custom activities" wiki page.
+What if I want to add some extra fields to my activity? Of course you can do it, this topic is discussed in more detail in the [Custom activities](Custom Activities) wiki page.
 
 ### Step 4
 
