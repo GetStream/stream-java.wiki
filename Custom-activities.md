@@ -133,7 +133,8 @@ messageWithActions.setActions(actions);
 /**
  * Add to the feed
  */
-MessageActivity messageActivity = flatActivityService.addActivity(messageWithActions);
+MessageActivity messageActivity = 
+     flatActivityService.addActivity(messageWithActions);
 ```
 
 Under the hood, Jackson will convert our object to the follow json representation:
