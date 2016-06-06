@@ -45,3 +45,7 @@ In case you want to download the artifact and put it manually into your project,
 you can download it from [here](https://github.com/GetStream/stream-java/releases).
 
 Snapshots of the development version are available in [Sonatype](https://oss.sonatype.org/content/repositories/snapshots/io/getstream/client/) snapshots repository.
+
+***
+
+It's now time to [write your first app!](Write your first app!)
