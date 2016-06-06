@@ -2,7 +2,7 @@ Once you have properly configured your maven or gradle project it's time to get 
 
 ## Requirements
 
-
+Once you have signed up on GetStream.io website, get the credentials from the Stream's dashboard:
 
 ## HelloWorld!
 
