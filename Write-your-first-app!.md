@@ -112,3 +112,30 @@ What if I want to add some extra fields to my activity? Of course you can do it,
 
 ### Step 4
 
+It's now time to add some activities. In order to do that you need to instantiate a mediator service that exposes a friendly operate with activities.
+
+Stream-java offers three different services (all of them subclasses of [AbstractActivityService](https://getstream.github.io/stream-java/io/getstream/client/service/AbstractActivityService.html)), matching 1-to-1 the feed types offered by Stream.io:
+* FlatActivityServiceImpl (for Flat feed)
+* AggregatedActivityServiceImpl (for Aggregated feed)
+* NotificationActivityServiceImpl (for Notification feed)
+
+UserActivityServiceImpl is also included in the client but it's now deprecated.
+
+In the above example, we were dealing with a Flat feed then we have created a new FlatActivityServiceImpl as follow:
+
+```
+FlatActivityServiceImpl<SimpleActivity> flatActivityService = 
+feed.newFlatActivityService(SimpleActivity.class);
+```
+
+ActivityService needs to know which type of the activity it is supposed to deal with, that's the reason why `SimpleActivity.class` is given as argument to the factory method.
+
+Finally, you can push your activity to the feed `user:2`, the following code is pretty intuitive:
+
+```
+flatActivityService.addActivity(helloWorld);
+```
+
+### Step 5
+
+Disposing the client will shutdown the thread pool used by the underlying HTTP client. Do it only when you are going to shutdown your own application.
