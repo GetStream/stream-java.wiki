@@ -79,7 +79,7 @@ In the second step of our code we create a reference to the feed called `user:2`
 Feed feed = streamClient.newFeed("user", "2");
 ```
 
-As side node, the above call does not trigger any server-side event.
+As side note, the above call does not trigger any server-side event.
 
 Stream supports three different types of feed: 
 * flat
