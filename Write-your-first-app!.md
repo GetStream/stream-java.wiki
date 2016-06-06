@@ -143,3 +143,7 @@ flatActivityService.addActivity(helloWorld);
 ### Step 5
 
 Disposing the client will shutdown the thread pool used by the underlying HTTP client. Do it only when you are going to shutdown your own application.
+
+***
+
+Learn more how to [create custom activities](Custom activities)
