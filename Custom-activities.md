@@ -137,7 +137,7 @@ MessageActivity messageActivity =
      flatActivityService.addActivity(messageWithActions);
 ```
 
-Under the hood, Jackson will convert our object to the follow json representation:
+Under the hood, Jackson will convert our object to the following json representation:
 
 ```json
 {
