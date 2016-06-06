@@ -4,6 +4,10 @@ Once you have properly configured your maven or gradle project it's time to get 
 
 Once you have signed up on GetStream.io website, get the credentials from the Stream's dashboard:
 
+![Credentials dashboard](https://cloud.githubusercontent.com/assets/1384900/15831752/62d35bcc-2c1f-11e6-9ecf-5210167645b5.png)
+
+The API key and secret are required in order to initialize the Java client as shown in the example below.
+
 ## HelloWorld!
 
 First of all, let's write some code
