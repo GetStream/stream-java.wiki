@@ -8,7 +8,7 @@ Once you have properly configured your maven or gradle project it's time to get 
 
 First of all, let's write some code
 
-```
+```java
 public class HelloWorld {
 
     public static void main(String[] args) throws IOException, 
@@ -54,7 +54,7 @@ Ok, let's go through the code to understand what we have just done:
 
 ### Step 1
 
-```
+```java
 StreamClient streamClient = new StreamClientImpl(new ClientConfiguration(), 
                 "API_KEY", "API_SECRET");
 ```
@@ -75,7 +75,7 @@ new ClientConfiguration(StreamRegion.EU_WEST)
 
 In the second step of our code we create a reference to the feed called `user:2`, the first argument `user` identifies the type of the feed as configured on Stream's dashboard (look at the above screenshot), the second argument is the instance of the feed. In short term we have just asked to create a reference to feed of type `user` called `user:2`. Here is the code:
 
-```
+```java
 Feed feed = streamClient.newFeed("user", "2");
 ```
 
@@ -94,7 +94,7 @@ Basically a feed is a collection of activities then, to go ahead, we need to cre
 
 Let's create the activity:
 
-```
+```java
 SimpleActivity helloWorld = new SimpleActivity();
 helloWorld.setActor("Me");
 helloWorld.setObject("Message");
@@ -123,7 +123,7 @@ UserActivityServiceImpl is also included in the client but it's now deprecated.
 
 In the above example, we were dealing with a Flat feed then we have created a new FlatActivityServiceImpl as follow:
 
-```
+```java
 FlatActivityServiceImpl<SimpleActivity> flatActivityService = 
 feed.newFlatActivityService(SimpleActivity.class);
 ```
@@ -132,7 +132,7 @@ ActivityService needs to know which type of the activity it is supposed to deal 
 
 Finally, you can push your activity to the feed `user:2`, the following code is pretty intuitive:
 
-```
+```java
 flatActivityService.addActivity(helloWorld);
 ```
 
