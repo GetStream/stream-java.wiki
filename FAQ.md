@@ -24,8 +24,8 @@ Have a look at the following snippet to use the custom endpoint from the Java cl
 ## Change HTTP connection settings
 
 ```java
-        ClientConfiguration clientConfiguration = new ClientConfiguration();
-        clientConfiguration.setConnectionTimeout(3000); // connection timeout (in ms)
-        clientConfiguration.setTimeout(2000); // socket timeout (in ms)
-        clientConfiguration.setKeepAlive(5000); // keep alive (in ms)
+  ClientConfiguration clientConfiguration = new ClientConfiguration();        
+  clientConfiguration.setConnectionTimeout(3000); // connection timeout (in ms)
+  clientConfiguration.setTimeout(2000); // socket timeout (in ms)
+  clientConfiguration.setKeepAlive(5000); // keep alive (in ms)
 ```
