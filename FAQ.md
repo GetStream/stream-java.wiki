@@ -21,3 +21,11 @@ Have a look at the following snippet to use the custom endpoint from the Java cl
   StreamClient streamClient = new StreamClientImpl(clientConfiguration, API_KEY, API_SECRET);
 ```
 
+## Change HTTP connection settings
+
+```java
+        ClientConfiguration clientConfiguration = new ClientConfiguration();
+        clientConfiguration.setConnectionTimeout(3000); // time in milliseconds
+        clientConfiguration.setTimeout(2000); // time in milliseconds
+        clientConfiguration.setKeepAlive(5000); // time in milliseconds
+```
