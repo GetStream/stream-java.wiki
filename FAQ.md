@@ -16,10 +16,11 @@ Have a look at the following snippet to use the custom endpoint from the Java cl
 
 ```java
   ClientConfiguration clientConfiguration = new ClientConfiguration();
-  clientConfiguration.setDefaultEndpoint("https://mycompany.stream-io-api.com/api");
+  clientConfiguration.setDefaultEndpoint("https://mycompany.stream-io-api.com/api/v1.0");
 
   StreamClient streamClient = new StreamClientImpl(clientConfiguration, API_KEY, API_SECRET);
 ```
+_Version number (e.g. v1.0) should be given in the URL as shown in the above example._
 
 ## Change HTTP connection settings
 
